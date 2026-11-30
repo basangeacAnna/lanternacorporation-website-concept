@@ -26,6 +26,7 @@
                 l'esperienza.</p>
             <div class="cookie-banner-actions">
                 <a href="cookie.html" class="cookie-btn-more">Scopri di più</a>
+                <button id="cookieRejectBtn" class="cookie-btn-reject" type="button">Rifiuta</button>
                 <button id="cookieAcceptBtn" class="cookie-btn-accept" type="button">Accetta</button>
             </div>
         </div>
@@ -46,7 +47,7 @@
 
         <!-- Menu per desktop -->
         <ul class="nav-links">
-            <li><a href="candidati.html" class="candidati-btn">CANDIDATI ORA</a></li>
+            <li><a href="lavora-con-noi/" class="candidati-btn">LAVORA CON NOI</a></li>
         </ul>
     </nav>
 
@@ -55,7 +56,7 @@
         <div class="privacy-policy-container">
             <div class="privacy-policy-card">
                 <h1>Cookie Policy</h1>
-                <p class="privacy-policy-updated">Ultimo aggiornamento: 11 settembre 2026</p>
+                <p class="privacy-policy-updated">Ultimo aggiornamento: 30 novembre 2026</p>
 
                 <p>La presente Cookie Policy descrive le tipologie di cookie e strumenti di tracciamento simili
                     utilizzati dal sito web di Lanterna Corporation Srls e spiega come gestirli, in conformità al
@@ -103,10 +104,13 @@
 
                 <h2>6. Base giuridica e consenso</h2>
                 <p>I cookie tecnici non richiedono consenso preventivo. Per i cookie di terze parti descritti al
-                    punto 3, il caricamento del componente Google Maps avviene con il consenso espresso
-                    dall'utente tramite il banner presente su tutte le pagine del sito; l'utente può in qualsiasi
-                    momento modificare la propria scelta cancellando i dati di navigazione del browser (vedi
-                    punto successivo).</p>
+                    punto 3, il componente Google Maps viene caricato solo dopo il consenso espresso
+                    dall'utente, tramite il pulsante «Accetta» del banner presente su tutte le pagine del sito o il
+                    pulsante «Accetta e mostra la mappa» nella sezione Contatti. Finché il consenso non viene dato,
+                    la mappa non viene caricata e nessuna connessione viene stabilita con Google Maps. L'utente può
+                    rifiutare con il pulsante «Rifiuta», senza alcuna conseguenza sulla navigazione, e può in
+                    qualsiasi momento modificare o revocare la propria scelta tramite il link «Preferenze cookie»
+                    presente in fondo a ogni pagina.</p>
 
                 <h2>7. Come gestire e disabilitare i cookie</h2>
                 <p>L'utente può gestire le proprie preferenze sui cookie direttamente dal proprio browser,
@@ -193,9 +197,10 @@
                     <a href="index.html#about-us">About us</a>
                     <a href="index.html#gallery">Gallery</a>
                     <a href="index.html#contatti">Contatti</a>
-                    <a href="candidati.html">Candidati</a>
+                    <a href="lavora-con-noi/">Lavora con noi</a>
                     <a href="privacy-policy.html">Privacy Policy</a>
                     <a href="cookie.html">Cookie Policy</a>
+                    <a href="#" data-cookie-preferences>Preferenze cookie</a>
                 </nav>
             </div>
 
@@ -231,40 +236,8 @@
         });
     </script>
 
-    <!-- Script per il banner cookie -->
-    <script>
-        (function () {
-            const COOKIE_CONSENT_KEY = 'lanternaCookieConsent';
-            const banner = document.getElementById('cookieBanner');
-            const acceptBtn = document.getElementById('cookieAcceptBtn');
-
-            if (!banner) return;
-
-            let hasConsent = false;
-            try {
-                hasConsent = localStorage.getItem(COOKIE_CONSENT_KEY) === 'accepted';
-            } catch (e) {
-                hasConsent = false;
-            }
-
-            if (!hasConsent) {
-                window.setTimeout(() => {
-                    banner.classList.add('cookie-banner-show');
-                }, 400);
-            }
-
-            if (acceptBtn) {
-                acceptBtn.addEventListener('click', () => {
-                    try {
-                        localStorage.setItem(COOKIE_CONSENT_KEY, 'accepted');
-                    } catch (e) {
-                        /* localStorage non disponibile: il banner verrà mostrato nuovamente */
-                    }
-                    banner.classList.remove('cookie-banner-show');
-                });
-            }
-        })();
-    </script>
+    <!-- Banner cookie e blocco dei contenuti di terze parti fino al consenso -->
+    <script src="cookie-consent.js"></script>
 
 </body>
 

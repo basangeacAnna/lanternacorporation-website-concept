@@ -25,6 +25,7 @@
                 l'esperienza.</p>
             <div class="cookie-banner-actions">
                 <a href="cookie.html" class="cookie-btn-more">Scopri di più</a>
+                <button id="cookieRejectBtn" class="cookie-btn-reject" type="button">Rifiuta</button>
                 <button id="cookieAcceptBtn" class="cookie-btn-accept" type="button">Accetta</button>
             </div>
         </div>
@@ -49,7 +50,7 @@
         <li><a href="#team">Team</a></li>
         <li><a href="#gallery">Gallery</a></li>
         <li><a href="#contatti">Contatti</a></li>
-        <li><a href="candidati.html" class="candidati-btn">CANDIDATI ORA</a></li>
+        <li><a href="lavora-con-noi/" class="candidati-btn">LAVORA CON NOI</a></li>
     </ul>
 </nav>
 
@@ -65,7 +66,7 @@
 
                 </p>
                 <div class="hero-buttons">
-                    <a href="candidati.html" class="btn btn-primary">Unisciti al Team</a>
+                    <a href="lavora-con-noi/" class="btn btn-primary">Unisciti al Team</a>
                     <a href="#about-us" class="btn btn-secondary">Scopri di più</a>
                 </div>
             </div>
@@ -306,6 +307,7 @@
         <img src="assets/galleria/Anna_Pettorina.png" alt="Anna Pettorina" class="gallery-img" style="object-position: 70% 20%;">
         <img src="assets/galleria/Bergese_Rossetto.png" alt="Bergese Rossetto" class="gallery-img" style="object-position: 70% 35%;">
         <img src="assets/galleria/Bowling.png" alt="Bowling" class="gallery-img">
+        <img src="assets/galleria/FotoGruppo_Cheers.png" alt="Foto Gruppo Cheers" class="gallery-img">
         <img src="assets/galleria/GirlBagno_Roma.png" alt="Girl Bagno Roma" class="gallery-img" style="object-position: 70% 20%;">
         <img src="assets/galleria/Giulia_Miriana_Mario_Leda_Roma.png" alt="Giulia Miriana Mario Leda Roma" class="gallery-img" style="object-position: 70% 65%;">
         <img src="assets/galleria/Lau_Anna_Italo.png" alt="Lau Anna Italo" class="gallery-img">
@@ -331,7 +333,7 @@
                 <span class="about-kicker">Lavora con noi</span>
                 <h2 class="contact-giant-title">Vuoi iniziare il tuo percorso?</h2>
                 <p class="contact-lead-text">Compila il form e fatti conoscere dal Team. Ti aspettiamo!</p>
-                <a href="candidati.html" class="btn btn-primary contact-apply-btn">Candidati ora</a>
+                <a href="lavora-con-noi/" class="btn btn-primary contact-apply-btn">Candidati ora</a>
 
                 <div class="reach-us-block">
                     <h3>Come puoi raggiungerci?</h3>
@@ -366,9 +368,25 @@
                     <a href="#" class="map-link-btn">Ottieni indicazioni</a>
                 </div>
 
-                <!-- INCOLLA QUI IL TUO IFRAME COPIATO DA GOOGLE MAPS -->
-                <iframe
-                    src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d2881.101991938855!2d9.214113176197156!3d45.483342332161335!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x4786c6e88dc7e927%3A0x54fca02b31f99ce!2sViale%20Abruzzi%2C%2079%2C%2020131%20Milano%20MI!5e1!3m2!1sit!2sit!4v1782728119170!5m2!1sit!2sit"
+                <!-- Finché l'utente non accetta i cookie, la mappa non viene caricata (src vuoto, indirizzo in data-consent-src):
+                     al suo posto si vede questo riquadro. Gestito da cookie-consent.js -->
+                <div class="map-consent" data-consent-placeholder>
+                    <div class="map-consent-box">
+                        <p class="map-consent-title">Qui c'è la mappa di Google Maps</p>
+                        <p class="map-consent-text">Per vederla serve il tuo consenso: Google Maps imposta cookie di
+                            terze parti. <a href="cookie.html">Leggi la Cookie Policy</a></p>
+                        <div class="map-consent-actions">
+                            <button type="button" class="map-consent-btn" data-cookie-accept>Accetta e mostra la
+                                mappa</button>
+                            <a class="map-consent-link"
+                                href="https://www.google.com/maps/search/?api=1&amp;query=Viale+Abruzzi+79%2C+20131+Milano"
+                                target="_blank" rel="noopener">Apri in Google Maps</a>
+                        </div>
+                    </div>
+                </div>
+
+                <iframe title="Mappa: Lanterna Corporation, Viale Abruzzi 79, Milano"
+                    data-consent-src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d2881.101991938855!2d9.214113176197156!3d45.483342332161335!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x4786c6e88dc7e927%3A0x54fca02b31f99ce!2sViale%20Abruzzi%2C%2079%2C%2020131%20Milano%20MI!5e1!3m2!1sit!2sit!4v1782728119170!5m2!1sit!2sit"
                     width="600" height="450" style="border:0;" allowfullscreen="" loading="lazy"
                     referrerpolicy="strict-origin-when-cross-origin"></iframe>
             </div>
@@ -426,9 +444,10 @@
                     <a href="#about-us">About us</a>
                     <a href="#gallery">Gallery</a>
                     <a href="#contatti">Contatti</a>
-                    <a href="candidati.html">Candidati</a>
+                    <a href="lavora-con-noi/">Lavora con noi</a>
                     <a href="privacy-policy.html">Privacy Policy</a>
                     <a href="cookie.html">Cookie Policy</a>
+                    <a href="#" data-cookie-preferences>Preferenze cookie</a>
                 </nav>
             </div>
 
@@ -522,40 +541,106 @@ scrollToTopBtn.addEventListener('click', () => {
 
 </script>
 
-<!-- Script per il banner cookie -->
+<!-- Galleria: scorrimento automatico + trascinamento con dito/mouse (con inerzia) e swipe orizzontale del trackpad -->
 <script>
     (function () {
-        const COOKIE_CONSENT_KEY = 'lanternaCookieConsent';
-        const banner = document.getElementById('cookieBanner');
-        const acceptBtn = document.getElementById('cookieAcceptBtn');
+        const wrapper = document.querySelector('.marquee-wrapper');
+        const track = wrapper && wrapper.querySelector('.marquee-track');
+        const groups = track ? track.querySelectorAll('.marquee-group') : [];
+        if (groups.length < 2) return;
 
-        if (!banner) return;
+        const AUTO_SPEED = 40;      // px al secondo dello scorrimento automatico
+        const FRICTION = 0.04;      // quanto resta della velocità dopo 1 secondo di inerzia
+        const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 
-        let hasConsent = false;
-        try {
-            hasConsent = localStorage.getItem(COOKIE_CONSENT_KEY) === 'accepted';
-        } catch (e) {
-            hasConsent = false;
+        let offset = 0;             // di quanto è spostata la traccia verso sinistra
+        let loopWidth = 0;          // larghezza di un gruppo + spazio: oltre, si ricomincia
+        let velocity = 0;           // velocità dell'inerzia dopo il trascinamento
+        let hovering = false;
+        let dragging = false;
+        let pointerId = null;
+        let startX = 0, startOffset = 0, lastX = 0, lastTime = 0;
+        let previousFrame = null;
+
+        function measure() {
+            loopWidth = groups[1].offsetLeft - groups[0].offsetLeft;
         }
 
-        if (!hasConsent) {
-            window.setTimeout(() => {
-                banner.classList.add('cookie-banner-show');
-            }, 400);
-        }
+        function frame(time) {
+            const dt = previousFrame === null ? 0 : Math.min((time - previousFrame) / 1000, 0.1);
+            previousFrame = time;
 
-        if (acceptBtn) {
-            acceptBtn.addEventListener('click', () => {
-                try {
-                    localStorage.setItem(COOKIE_CONSENT_KEY, 'accepted');
-                } catch (e) {
-                    /* localStorage non disponibile: il banner verrà mostrato nuovamente */
+            if (!dragging) {
+                if (Math.abs(velocity) > 10) {
+                    offset += velocity * dt;
+                    velocity *= Math.pow(FRICTION, dt);
+                } else {
+                    velocity = 0;
+                    if (!hovering && !reduceMotion) offset += AUTO_SPEED * dt;
                 }
-                banner.classList.remove('cookie-banner-show');
-            });
+            }
+
+            if (loopWidth > 0) offset = ((offset % loopWidth) + loopWidth) % loopWidth;
+            track.style.transform = 'translate3d(' + (-offset) + 'px, 0, 0)';
+            requestAnimationFrame(frame);
         }
+
+        wrapper.addEventListener('pointerdown', function (e) {
+            if (e.pointerType === 'mouse' && e.button !== 0) return;
+            dragging = true;
+            pointerId = e.pointerId;
+            startX = lastX = e.clientX;
+            startOffset = offset;
+            lastTime = performance.now();
+            velocity = 0;
+            track.classList.add('is-dragging');
+            wrapper.setPointerCapture(pointerId);
+        });
+
+        wrapper.addEventListener('pointermove', function (e) {
+            if (!dragging || e.pointerId !== pointerId) return;
+            const now = performance.now();
+            const dt = (now - lastTime) / 1000;
+            if (dt > 0) velocity = -(e.clientX - lastX) / dt;
+            lastX = e.clientX;
+            lastTime = now;
+            offset = startOffset - (e.clientX - startX);
+        });
+
+        function endDrag(e) {
+            if (!dragging || e.pointerId !== pointerId) return;
+            dragging = false;
+            track.classList.remove('is-dragging');
+            // Se il dito si è fermato prima di staccarsi, niente inerzia
+            if (performance.now() - lastTime > 100) velocity = 0;
+            velocity = Math.max(-3000, Math.min(3000, velocity));
+        }
+
+        wrapper.addEventListener('pointerup', endDrag);
+        wrapper.addEventListener('pointercancel', endDrag);
+
+        // Pausa quando il mouse è sopra la galleria (come prima)
+        wrapper.addEventListener('pointerenter', function (e) { if (e.pointerType === 'mouse') hovering = true; });
+        wrapper.addEventListener('pointerleave', function (e) { if (e.pointerType === 'mouse') hovering = false; });
+
+        // Swipe orizzontale con trackpad / rotellina orizzontale
+        wrapper.addEventListener('wheel', function (e) {
+            if (Math.abs(e.deltaX) > Math.abs(e.deltaY)) {
+                e.preventDefault();
+                offset += e.deltaX;
+                velocity = 0;
+            }
+        }, { passive: false });
+
+        measure();
+        window.addEventListener('resize', measure);
+        window.addEventListener('load', measure);
+        requestAnimationFrame(frame);
     })();
 </script>
+
+<!-- Banner cookie e blocco dei contenuti di terze parti fino al consenso -->
+<script src="cookie-consent.js"></script>
 </body>
 
 </html>

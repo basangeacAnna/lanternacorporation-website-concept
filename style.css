@@ -452,6 +452,8 @@ h2 {
     user-select: none;
     gap: 30px;
     width: 100%;
+    /* Lo scorrimento verticale della pagina resta al browser, quello orizzontale lo gestisce lo script */
+    touch-action: pan-y;
 }
 
 /* La traccia che contiene i due gruppi specchio */
@@ -462,13 +464,7 @@ h2 {
     justify-content: space-around;
     gap: 30px;
     min-width: 100%;
-    /* Richiama l'animazione creata sotto. 30s è la velocità, puoi aumentarla o diminuirla */
-    animation: scroll-infinite 30s linear infinite; 
-}
-
-/* Quando l'utente passa il mouse sopra, il carosello si ferma dolcemente per guardare le foto */
-.marquee-wrapper:hover .marquee-track {
-    animation-play-state: paused;
+    /* Il movimento (automatico, trascinamento, pausa al passaggio del mouse) è gestito dallo script in index.html */
 }
 
 /* Il blocco di immagini */
@@ -494,16 +490,6 @@ h2 {
 .gallery-img:hover {
     transform: scale(1.03);
     cursor: pointer;
-}
-
-/* ANIMAZIONE CSS PER IL MOVIMENTO CONTINUO */
-@keyframes scroll-infinite {
-    0% {
-        transform: translateX(0%);
-    }
-    100% {
-        transform: translateX(calc(-50% - 15px)); /* Traspone esattamente della metà per creare il loop */
-    }
 }
 
 /* Responsive mobile */
@@ -1987,6 +1973,175 @@ h2 {
     line-height: 1.6;
 }
 
+/* ==========================================================================
+   PAGINA LAVORA CON NOI (annuncio Google for Jobs + form)
+   Desktop: intro e dettagli a sinistra, form a destra.
+   Mobile: intro breve, poi subito il form, poi i dettagli.
+   ========================================================================== */
+.job-page {
+    padding: 130px 0 80px;
+    background-color: #fcfaf7;
+}
+
+.job-page-container {
+    max-width: 1180px;
+    margin: 0 auto;
+    padding: 0 24px;
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1.1fr);
+    grid-template-areas:
+        "intro   apply"
+        "details apply";
+    grid-template-rows: auto 1fr;
+    column-gap: 56px;
+    row-gap: 32px;
+    align-items: start;
+}
+
+.job-intro   { grid-area: intro; }
+.job-details { grid-area: details; }
+.job-apply   { grid-area: apply; scroll-margin-top: 110px; }
+
+.job-title {
+    font-size: 2.3rem;
+    font-weight: 800;
+    letter-spacing: -1px;
+    color: #00333d;
+    line-height: 1.15;
+    margin-bottom: 18px;
+}
+
+.job-lead {
+    font-size: 1.05rem;
+    color: #4c7c87;
+    line-height: 1.6;
+    margin-bottom: 22px;
+}
+
+.job-chips {
+    list-style: none;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+}
+
+.job-chips li {
+    font-size: 0.9rem;
+    font-weight: 600;
+    color: #00667a;
+    background: rgba(0, 102, 122, 0.08);
+    padding: 8px 14px;
+    border-radius: 999px;
+}
+
+.job-details {
+    display: flex;
+    flex-direction: column;
+    gap: 14px;
+}
+
+.job-block {
+    background: #ffffff;
+    border-radius: 20px;
+    padding: 22px 24px;
+    border: 1px solid rgba(0, 102, 122, 0.05);
+    box-shadow: 0 20px 50px rgba(0, 66, 78, 0.03);
+}
+
+.job-block h2 {
+    font-size: 1.05rem;
+    font-weight: 700;
+    color: #00667a;
+    margin-bottom: 10px;
+    letter-spacing: -0.2px;
+}
+
+.job-block p,
+.job-list li {
+    font-size: 0.95rem;
+    color: #00333d;
+    line-height: 1.55;
+}
+
+.job-list {
+    list-style: none;
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+}
+
+.job-list li {
+    padding-left: 14px;
+    border-left: 3px solid #00667a;
+}
+
+/* Il form dentro la pagina annuncio: intestazione più compatta */
+.job-apply .form-header {
+    text-align: left;
+    margin-bottom: 24px;
+}
+
+.job-apply .form-header h2 {
+    font-size: 2rem;
+    letter-spacing: -0.8px;
+    margin-bottom: 10px;
+}
+
+.job-apply .form-header p {
+    font-size: 1rem;
+    margin: 0;
+}
+
+.job-apply .form-wrapper {
+    padding: 36px 32px;
+}
+
+@media (max-width: 1000px) {
+    .job-page {
+        padding-top: 110px;
+    }
+
+    .job-page-container {
+        grid-template-columns: minmax(0, 1fr);
+        grid-template-areas:
+            "intro"
+            "apply"
+            "details";
+        grid-template-rows: auto;
+        row-gap: 28px;
+    }
+
+    .job-title {
+        font-size: 1.9rem;
+    }
+}
+
+@media (max-width: 480px) {
+    .job-page-container {
+        padding: 0 16px;
+    }
+
+    .job-title {
+        font-size: 1.6rem;
+    }
+
+    .job-lead {
+        font-size: 1rem;
+    }
+
+    .job-block {
+        padding: 18px;
+    }
+
+    .job-apply .form-header h2 {
+        font-size: 1.6rem;
+    }
+
+    .job-apply .form-wrapper {
+        padding: 20px 16px;
+    }
+}
+
 /* Sezione Form Candidati */
 .candidati-form-section {
     padding: 100px 0;
@@ -2638,6 +2793,103 @@ h2 {
     transform: translateY(-2px);
 }
 
+/* Rifiuta: stessa grandezza di Accetta, così le due scelte sono ugualmente facili */
+.cookie-btn-reject {
+    background-color: transparent;
+    color: #ffffff;
+    border: 2px solid rgba(255, 255, 255, 0.6);
+    padding: 8px 26px;
+    border-radius: 30px;
+    font-weight: 700;
+    font-size: 0.95rem;
+    font-family: 'Plus Jakarta Sans', sans-serif;
+    cursor: pointer;
+    white-space: nowrap;
+    transition: border-color 0.2s ease, background-color 0.2s ease;
+}
+
+.cookie-btn-reject:hover {
+    border-color: #ffffff;
+    background-color: rgba(255, 255, 255, 0.08);
+}
+
+/* Riquadro al posto della mappa finché non si accettano i cookie */
+.map-consent {
+    position: absolute;
+    inset: 0;
+    z-index: 5;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 24px 16px;
+    background: linear-gradient(135deg, #eef4f5 0%, #f5f0eb 100%);
+}
+
+.map-consent[hidden] {
+    display: none;
+}
+
+.map-consent-box {
+    max-width: 460px;
+    background: #ffffff;
+    border-radius: 24px;
+    padding: 32px 28px;
+    text-align: center;
+    box-shadow: 0 20px 50px rgba(0, 66, 78, 0.08);
+}
+
+.map-consent-title {
+    font-size: 1.25rem;
+    font-weight: 800;
+    color: #00333d;
+    margin-bottom: 10px;
+}
+
+.map-consent-text {
+    font-size: 0.95rem;
+    color: #4c7c87;
+    line-height: 1.55;
+    margin-bottom: 22px;
+}
+
+.map-consent-text a {
+    color: #00667a;
+    font-weight: 600;
+}
+
+.map-consent-actions {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: center;
+    gap: 12px 20px;
+}
+
+.map-consent-btn {
+    background-color: #00667a;
+    color: #ffffff;
+    border: none;
+    padding: 12px 24px;
+    border-radius: 30px;
+    font-weight: 700;
+    font-size: 0.95rem;
+    font-family: 'Plus Jakarta Sans', sans-serif;
+    cursor: pointer;
+    transition: background-color 0.2s ease;
+}
+
+.map-consent-btn:hover {
+    background-color: #00485a;
+}
+
+.map-consent-link {
+    color: #00667a;
+    font-weight: 700;
+    font-size: 0.95rem;
+    text-decoration: none;
+    border-bottom: 2px solid rgba(0, 102, 122, 0.2);
+}
+
 @media (max-width: 600px) {
     .cookie-banner {
         padding: 14px 16px;
@@ -2669,6 +2921,11 @@ h2 {
 
     .cookie-btn-accept {
         padding: 8px 22px;
+        font-size: 0.85rem;
+    }
+
+    .cookie-btn-reject {
+        padding: 6px 20px;
         font-size: 0.85rem;
     }
 }

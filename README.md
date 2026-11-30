@@ -18,7 +18,8 @@ Design e sviluppo sono miei (Anna Maria Basangeac). Logo e marchi sono di Lanter
 
 - **Landing page single-page** (`index.html`) con sezioni Home, About, Cosa offriamo, Team,
   Gallery e Contatti, navigazione con scroll fluido e ancore.
-- **Pagina candidature** (`candidati.html`) con form completo: dati anagrafici, lettera di
+- **Pagina "Lavora con noi"** (`lavora-con-noi/index.html`, servita su `/lavora-con-noi/`) con annuncio
+  ottimizzato per Google for Jobs (schema `JobPosting` con date sempre aggiornate) e form completo: dati anagrafici, lettera di
   presentazione, upload del CV e consenso al contatto e al trattamento dati.
 - **Cookie Policy** (`cookie.html`) e **Privacy Policy** (`privacy-policy.html`), con banner
   di consenso cookie richiamabile da entrambe le pagine principali del sito.
@@ -28,11 +29,15 @@ Design e sviluppo sono miei (Anna Maria Basangeac). Logo e marchi sono di Lanter
 ## Funzionalità principali
 
 - Layout **completamente responsive**, pensato mobile-first, con menu hamburger animato.
-- **Gallery a carosello infinito** (marquee CSS) con le foto del team.
+- **Gallery a carosello infinito** con le foto del team: scorre da sola, si ferma al passaggio del
+  mouse e si può trascinare con il dito o con il mouse (con inerzia) o scorrere con il trackpad.
 - **Pulsante "torna su"** con animazione custom in SVG: una tazzina di caffè che si svuota
   mentre scendi nella pagina e si riempie mentre risali.
-- **Banner cookie** a comparsa (con leggero ritardo), che ricorda la scelta dell'utente in
-  `localStorage` e rimanda alla Cookie Policy per i dettagli.
+- **Consenso cookie reale** (`cookie-consent.js`, condiviso da tutte le pagine): banner con
+  «Accetta» e «Rifiuta», scelta salvata in `localStorage` e modificabile dal link «Preferenze
+  cookie» nel footer. La mappa di Google Maps non viene caricata finché l'utente non accetta
+  (l'iframe ha l'indirizzo in `data-consent-src`): al suo posto c'è un riquadro con il pulsante
+  «Accetta e mostra la mappa».
 - **Form di candidatura asincrono**: invio via `fetch` senza ricaricare la pagina, con stati
   di caricamento, successo ed errore, checkbox di consenso al contatto e di accettazione
   della privacy policy.
@@ -57,9 +62,12 @@ Design e sviluppo sono miei (Anna Maria Basangeac). Logo e marchi sono di Lanter
 ```
 .
 ├── index.html          # Landing page
-├── candidati.html      # Form di candidatura
+├── .htaccess           # Redirect 301 da /candidati.html a /lavora-con-noi/
+├── lavora-con-noi/
+│   └── index.html      # Annuncio + form di candidatura
 ├── cookie.html          # Cookie Policy
 ├── privacy-policy.html  # Privacy Policy
+├── cookie-consent.js   # Banner cookie e blocco di Google Maps fino al consenso
 ├── send-email.php      # Endpoint per la ricezione delle candidature
 ├── style.css           # Foglio di stile unico
 ├── assets/

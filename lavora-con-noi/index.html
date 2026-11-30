@@ -4,17 +4,98 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Candidati - Lanterna Corporation</title>
-    <link rel="canonical" href="https://lanternacorporation.com/candidati.html" />
+    <title>Lavora con noi: Brand Ambassador e Dialogatore Face to Face a Milano | Lanterna Corporation</title>
+    <meta name="description"
+        content="Lanterna Corporation seleziona Brand Ambassador, Dialogatori Face to Face e Promoter Sociali a Milano per ONG e organizzazioni non profit. Full-time o part-time con scelta dei giorni, anche prima esperienza.">
+    <link rel="canonical" href="https://lanternacorporation.com/lavora-con-noi/" />
+
+    <!-- Google for Jobs: schema JobPosting con date sempre aggiornate (selezione continua).
+         Per aggiungere una sede, aggiungere un oggetto all'array SEDI: viene generato un blocco JobPosting per ogni città.
+         Ogni testo qui dentro deve restare coerente con il testo visibile della sezione "job-posting" più sotto. -->
+    <script>
+        (function () {
+            var NOME_AGENZIA = 'Lanterna Corporation';
+            var SITO = 'https://lanternacorporation.com/';
+            var LOGO = 'https://lanternacorporation.com/assets/loghi/logoLanterna.png';
+
+            var SEDI = [
+                { citta: 'Milano', zona: 'Milano e dintorni', provincia: 'MI', indirizzo: 'Viale Abruzzi 79', cap: '20131' }
+            ];
+
+            // Data locale in formato YYYY-MM-DD (toISOString convertirebbe in UTC e,
+            // con il fuso italiano, il 1° del mese diventerebbe l'ultimo giorno del mese precedente)
+            function formatDate(d) {
+                var m = String(d.getMonth() + 1).padStart(2, '0');
+                var g = String(d.getDate()).padStart(2, '0');
+                return d.getFullYear() + '-' + m + '-' + g;
+            }
+
+            var now = new Date();
+            var datePosted = formatDate(new Date(now.getFullYear(), now.getMonth(), 1));
+            var validThrough = formatDate(new Date(now.getFullYear(), now.getMonth(), now.getDate() + 45));
+
+            function descrizione(zona) {
+                return '<p><strong>Sei alla ricerca di un lavoro dinamico o della tua prima esperienza a ' + zona + '?</strong> ' +
+                    'Entra nel team di <strong>' + NOME_AGENZIA + '</strong> come <strong>Brand Ambassador</strong> e ' +
+                    '<strong>Dialogatore Face to Face</strong> su campagne ad alto impatto sociale per organizzazioni non profit, ' +
+                    'ONG ed Enti del Terzo Settore (ETS).</p>' +
+                    '<p><strong>Chi cerchiamo:</strong></p><ul>' +
+                    '<li>Giovani motivati, <strong>anche senza esperienza / prima esperienza</strong> (neodiplomati, neolaureati e studenti)</li>' +
+                    '<li>Spiccate doti di <strong>empatia</strong>, <strong>ascolto attivo</strong> e attitudine al <strong>contatto diretto con il pubblico</strong></li>' +
+                    '<li>Ottime capacità di <strong>comunicazione</strong>, predisposizione al <strong>lavoro di squadra (teamwork)</strong> e voglia di mettersi in gioco</li>' +
+                    '<li>Disponibilità immediata su <strong>' + zona + '</strong> (eventi, stand, fiere, piazze e centri commerciali)</li></ul>' +
+                    '<p><strong>Cosa offriamo:</strong></p><ul>' +
+                    '<li><strong>Flessibilità reale:</strong> formula adatta sia a chi cerca un impegno <strong>full-time</strong> sia a chi preferisce il <strong>part-time con possibilità di scegliere i giorni</strong></li>' +
+                    '<li><strong>Formazione iniziale e continua:</strong> sviluppo pratico di <strong>public speaking</strong>, <strong>comunicazione persuasiva</strong> e <strong>problem solving</strong></li>' +
+                    '<li><strong>Percorso di carriera meritocratico:</strong> crescita professionale verso ruoli di <strong>Team Leader Face to Face</strong> e coordinamento</li>' +
+                    '<li>Compenso stimolante e bonus legati ai risultati in un ambiente giovane</li></ul>';
+            }
+
+            SEDI.forEach(function (sede) {
+                var schemaData = {
+                    '@context': 'https://schema.org/',
+                    '@type': 'JobPosting',
+                    'title': 'Brand Ambassador / Dialogatore Face to Face - ' + sede.citta,
+                    'description': descrizione(sede.zona),
+                    'datePosted': datePosted,
+                    'validThrough': validThrough,
+                    'employmentType': ['FULL_TIME', 'PART_TIME'],
+                    'hiringOrganization': {
+                        '@type': 'Organization',
+                        'name': NOME_AGENZIA,
+                        'sameAs': SITO,
+                        'logo': LOGO
+                    },
+                    'jobLocation': {
+                        '@type': 'Place',
+                        'address': {
+                            '@type': 'PostalAddress',
+                            'streetAddress': sede.indirizzo,
+                            'postalCode': sede.cap,
+                            'addressLocality': sede.citta,
+                            'addressRegion': sede.provincia,
+                            'addressCountry': 'IT'
+                        }
+                    },
+                    'directApply': true
+                };
+
+                var script = document.createElement('script');
+                script.type = 'application/ld+json';
+                script.text = JSON.stringify(schemaData);
+                document.head.appendChild(script);
+            });
+        })();
+    </script>
     <!-- Font moderno da Google Fonts -->
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap"
         rel="stylesheet">
-    <link rel="icon" href="assets/loghi/logoLanterna.png" type="image/png">
+    <link rel="icon" href="../assets/loghi/logoLanterna.png" type="image/png">
 
     <!-- Collegamento al file CSS -->
-    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="../style.css">
 </head>
 
 <body>
@@ -25,7 +106,8 @@
             <p class="cookie-banner-text">Questo sito utilizza cookie di terze parti (Google Maps) per migliorare
                 l'esperienza.</p>
             <div class="cookie-banner-actions">
-                <a href="cookie.html" class="cookie-btn-more">Scopri di più</a>
+                <a href="../cookie.html" class="cookie-btn-more">Scopri di più</a>
+                <button id="cookieRejectBtn" class="cookie-btn-reject" type="button">Rifiuta</button>
                 <button id="cookieAcceptBtn" class="cookie-btn-accept" type="button">Accetta</button>
             </div>
         </div>
@@ -33,8 +115,8 @@
 
     <!-- NAVBAR -->
     <nav class="navbar">
-        <a href="index.html" class="nav-logo-small">
-            <img src="assets/loghi/logoLanterna.png" alt="Lanterna Corporation Logo" class="logo-nav">
+        <a href="../index.html" class="nav-logo-small">
+            <img src="../assets/loghi/logoLanterna.png" alt="Lanterna Corporation Logo" class="logo-nav">
         </a>
 
         <!-- Il bottone hamburger per mobile -->
@@ -46,18 +128,84 @@
 
         <!-- Menu per desktop -->
         <ul class="nav-links">
-            <li><a href="candidati.html" class="candidati-btn">CANDIDATI ORA</a></li>
+            <li><a href="./" class="candidati-btn">LAVORA CON NOI</a></li>
         </ul>
     </nav>
 
-    <!-- SEZIONE FORM CANDIDATURA -->
-    <section class="candidati-form-section">
-        <div class="candidati-container">
-            <div class="form-header">
-                <h2>Invia la tua candidatura</h2>
-                <p>Compila il modulo e mandaci tutte le informazioni su di te. Esamineremo la tua candidatura e ti
-                    contatteremo al più presto!</p>
+    <!-- PAGINA LAVORA CON NOI: intro breve, form subito visibile, dettagli dell'annuncio accanto (desktop) o sotto (mobile).
+         Il testo è coordinato con lo schema JobPosting nell'head: se si modifica uno, aggiornare anche l'altro. -->
+    <section class="job-page" aria-labelledby="job-title">
+        <div class="job-page-container">
+
+            <!-- Intro -->
+            <header class="job-intro">
+                <span class="about-kicker">Lavora con noi · Selezione sempre aperta</span>
+                <h1 id="job-title" class="job-title">Brand Ambassador &amp; Dialogatore Face to Face a Milano –
+                    Full-Time o Part-Time Flessibile</h1>
+                <p class="job-lead">Vuoi lavorare a contatto con le persone, sviluppare le tue capacità comunicative e
+                    contribuire a progetti ad alto impatto sociale? <strong>Lanterna Corporation</strong> seleziona
+                    <strong>Brand Ambassador</strong>, <strong>Dialogatori Face to Face</strong> e <strong>Promoter
+                        Sociali</strong> a <strong>Milano e dintorni</strong> per organizzazioni non profit, ONG ed Enti
+                    del Terzo Settore (ETS).</p>
+                <ul class="job-chips" aria-label="In breve">
+                    <li>Full-time o part-time</li>
+                    <li>Scegli tu i giorni</li>
+                    <li>Anche prima esperienza</li>
+                    <li>Milano e dintorni</li>
+                </ul>
+            </header>
+
+            <!-- Dettagli dell'annuncio -->
+            <div class="job-details">
+                <div class="job-block">
+                    <h2>Flessibilità su misura: scegli tu come organizzarti</h2>
+                    <p>La posizione è pensata per adattarsi alle tue esigenze: puoi candidarti sia per un impegno
+                        <strong>full-time</strong> orientato alla crescita professionale, sia per una formula
+                        <strong>part-time con orari flessibili e possibilità di scegliere i giorni lavorativi</strong> —
+                        ideale anche per <strong>studenti</strong> universitari.</p>
+                </div>
+
+                <div class="job-block">
+                    <h2>Chi cerchiamo</h2>
+                    <ul class="job-list">
+                        <li>Profili dinamici, <strong>anche alla prima esperienza</strong> (<strong>senza
+                                esperienza</strong> pregressa, <strong>neodiplomati</strong>, <strong>neolaureati</strong>
+                            o <strong>studenti</strong>) con possibilità di <strong>inserimento immediato</strong>.</li>
+                        <li>Spiccate doti relazionali: <strong>comunicazione</strong>, <strong>empatia</strong>,
+                            <strong>ascolto attivo</strong> e attitudine al <strong>lavoro di squadra
+                                (teamwork)</strong>.</li>
+                        <li>Interesse per cause concrete: <strong>diritti umani, cooperazione internazionale, tutela
+                                dell'infanzia, emergenze umanitarie, sostenibilità ambientale e ricerca
+                                scientifica</strong>.</li>
+                    </ul>
+                </div>
+
+                <div class="job-block">
+                    <h2>Cosa farai e cosa offriamo</h2>
+                    <ul class="job-list">
+                        <li><strong>Attività sul campo:</strong> in qualità di <strong>Fundraiser Face to Face /
+                                Incaricato Raccolta Fondi</strong>, opererai a <strong>Milano e dintorni</strong> presso
+                            <strong>stand, centri commerciali, piazze, eventi, fiere e contesti in-store</strong> a
+                            <strong>contatto diretto con il pubblico</strong> per coinvolgere nuovi donatori regolari.
+                        </li>
+                        <li><strong>Formazione continua:</strong> affiancamento pratico su <strong>public
+                                speaking</strong>, <strong>comunicazione persuasiva</strong>,
+                            <strong>negoziazione</strong> e <strong>problem solving</strong>.</li>
+                        <li><strong>Percorso di carriera meritocratico:</strong> possibilità reale di <strong>crescita
+                                professionale</strong> verso ruoli di <strong>Team Leader Face to Face</strong>,
+                            <strong>Coordinatore Dialogatori</strong> e <strong>Responsabile Campagne
+                                Fundraising</strong>.</li>
+                        <li><strong>Compenso stimolante</strong> e bonus legati ai risultati in un ambiente giovane.</li>
+                    </ul>
+                </div>
             </div>
+
+            <!-- Form candidatura -->
+            <div class="job-apply" id="candidatura">
+                <div class="form-header">
+                    <h2>Invia la tua candidatura</h2>
+                    <p>Bastano due minuti: compila il modulo e allega il CV. Ti ricontattiamo al più presto!</p>
+                </div>
 
             <div class="form-wrapper">
                 <form id="candidatiForm" class="candidati-form" enctype="multipart/form-data">
@@ -119,7 +267,7 @@
                     <!-- ROW 8: Checkbox consenso privacy -->
                     <div class="form-checkbox">
                         <input type="checkbox" id="consensoPrivacy" name="consensoPrivacy" required>
-                        <label for="consensoPrivacy">Ho letto l'<a href="privacy-policy.html" target="_blank"
+                        <label for="consensoPrivacy">Ho letto l'<a href="../privacy-policy.html" target="_blank"
                                 rel="noopener">informativa privacy</a> e acconsento al trattamento dei miei dati
                             personali per finalità di selezione del personale.</label>
                     </div>
@@ -134,6 +282,8 @@
 
                 </form>
             </div>
+            </div>
+
         </div>
     </section>
 
@@ -144,32 +294,32 @@
             <!-- Colonna Sinistra: Logo e Social -->
             <div class="footer-brand-side">
                 <div class="footer-logo-wrapper">
-                    <img src="assets/loghi/logoLanterna.png" alt="Lanterna Corporation Logo" class="footer-logo-img">
+                    <img src="../assets/loghi/logoLanterna.png" alt="Lanterna Corporation Logo" class="footer-logo-img">
                 </div>
 
                 <!-- Social Link -->
                 <div class="footer-social-links">
                     <!-- Instagram -->
                     <a href="https://www.instagram.com/lanternacorporation/" aria-label="Instagram">
-                        <img src="assets/loghi/instagramLogoWhite.png" alt="Instagram" class="footer-social-icon">
+                        <img src="../assets/loghi/instagramLogoWhite.png" alt="Instagram" class="footer-social-icon">
                     </a>
                     <!-- LinkedIn -->
                     <a href="https://www.linkedin.com/company/lanterna-corporation-srl/" aria-label="LinkedIn">
-                        <img src="assets/loghi/linkedinLogoWhite.png" alt="LinkedIn" class="footer-social-icon">
+                        <img src="../assets/loghi/linkedinLogoWhite.png" alt="LinkedIn" class="footer-social-icon">
                     </a>
                     <!-- TikTok -->
                     <a href="https://www.tiktok.com/@lanternacorporation" aria-label="TikTok">
-                        <img src="assets/loghi/tiktokLogoWhite.png" alt="TikTok" class="footer-social-icon">
+                        <img src="../assets/loghi/tiktokLogoWhite.png" alt="TikTok" class="footer-social-icon">
                     </a>
                     <!-- WhatsApp -->
                     <a href="https://api.whatsapp.com/send/?phone=3534556641&text&type=phone_number&app_absent=0"
                         aria-label="WhatsApp">
-                        <img src="assets/loghi/whatsappLogoWhite.png" alt="WhatsApp" class="footer-social-icon">
+                        <img src="../assets/loghi/whatsappLogoWhite.png" alt="WhatsApp" class="footer-social-icon">
                     </a>
                     <!-- Google -->
                     <a href="https://www.google.com/search?client=safari&sa=X&sca_esv=326bfc1759a095a4&hl=it-it&biw=1440&bih=713&sxsrf=AHTn8zrhY0XtSmUtXX9KSP0w4AWDzePdeQ:1743237724803&kgmid=/g/11kppy2lb1&q=Lanterna+Corporation&shndl=30&shem=lcuae,uaasie&source=sh/x/loc/uni/m1/1&kgs=8eb956ac6bdbe587"
                         aria-label="Google">
-                        <img src="assets/loghi/googleLogoWhite.png" alt="Google" class="footer-social-icon">
+                        <img src="../assets/loghi/googleLogoWhite.png" alt="Google" class="footer-social-icon">
                     </a>
                 </div>
 
@@ -186,13 +336,14 @@
                 </div>
 
                 <nav class="footer-nav">
-                    <a href="index.html">Home</a>
-                    <a href="index.html#about-us">About us</a>
-                    <a href="index.html#gallery">Gallery</a>
-                    <a href="index.html#contatti">Contatti</a>
-                    <a href="candidati.html">Candidati</a>
-                    <a href="privacy-policy.html">Privacy Policy</a>
-                    <a href="cookie.html">Cookie Policy</a>
+                    <a href="../index.html">Home</a>
+                    <a href="../index.html#about-us">About us</a>
+                    <a href="../index.html#gallery">Gallery</a>
+                    <a href="../index.html#contatti">Contatti</a>
+                    <a href="./">Lavora con noi</a>
+                    <a href="../privacy-policy.html">Privacy Policy</a>
+                    <a href="../cookie.html">Cookie Policy</a>
+                    <a href="#" data-cookie-preferences>Preferenze cookie</a>
                 </nav>
             </div>
 
@@ -242,7 +393,7 @@
 
                 const formData = new FormData(form);
 
-                fetch('send-email.php', {
+                fetch('../send-email.php', {
                     method: 'POST',
                     body: formData
                 })
@@ -266,40 +417,8 @@
         }
     </script>
 
-    <!-- Script per il banner cookie -->
-    <script>
-        (function () {
-            const COOKIE_CONSENT_KEY = 'lanternaCookieConsent';
-            const banner = document.getElementById('cookieBanner');
-            const acceptBtn = document.getElementById('cookieAcceptBtn');
-
-            if (!banner) return;
-
-            let hasConsent = false;
-            try {
-                hasConsent = localStorage.getItem(COOKIE_CONSENT_KEY) === 'accepted';
-            } catch (e) {
-                hasConsent = false;
-            }
-
-            if (!hasConsent) {
-                window.setTimeout(() => {
-                    banner.classList.add('cookie-banner-show');
-                }, 400);
-            }
-
-            if (acceptBtn) {
-                acceptBtn.addEventListener('click', () => {
-                    try {
-                        localStorage.setItem(COOKIE_CONSENT_KEY, 'accepted');
-                    } catch (e) {
-                        /* localStorage non disponibile: il banner verrà mostrato nuovamente */
-                    }
-                    banner.classList.remove('cookie-banner-show');
-                });
-            }
-        })();
-    </script>
+    <!-- Banner cookie e blocco dei contenuti di terze parti fino al consenso -->
+    <script src="../cookie-consent.js"></script>
 
 </body>
 

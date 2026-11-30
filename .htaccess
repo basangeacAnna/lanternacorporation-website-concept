@@ -1,0 +1,3 @@
+# La pagina candidature si è spostata da /candidati.html a /lavora-con-noi/
+# Redirect permanente (301): mantiene il posizionamento su Google e i link già condivisi.
+Redirect 301 /candidati.html /lavora-con-noi/

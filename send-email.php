@@ -1,5 +1,5 @@
 <?php
-// Endpoint per la ricezione delle candidature dal form di candidati.html
+// Endpoint per la ricezione delle candidature dal form di lavora-con-noi/index.html
 // Hosting: Aruba "Hosting Basic Linux" (PHP 8) - invio tramite funzione mail()
 
 // Accetta solo richieste POST
