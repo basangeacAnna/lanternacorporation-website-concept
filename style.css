@@ -2929,3 +2929,8 @@ h2 {
         font-size: 0.85rem;
     }
 }
+
+/* "Come puoi raggiungerci": il tempo a piedi non va mai a capo a metà */
+.walk-time {
+    white-space: nowrap;
+}
